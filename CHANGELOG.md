@@ -9,9 +9,6 @@ above it.
 
 ## [Unreleased]
 
-Nothing has been released yet. `v1.0.0` will be cut with `/ship` itself, through a real
-release branch and release pull request — the first release case, run for real.
-
 ## [1.0.0] - 2026-07-30
 
 ### Added
