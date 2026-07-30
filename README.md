@@ -48,6 +48,29 @@ are not supported. Agent-neutral is not provider-neutral.
 
 ### Installation
 
+#### Using the skills CLI (recommended)
+
+The [skills CLI](https://github.com/vercel-labs/skills) installs into Claude Code and 75+
+other agents with one command:
+
+```bash
+# Install to the current project
+npx skills add g761007/shipwright-skill
+
+# Install globally, targeting Claude Code
+npx skills add g761007/shipwright-skill -g -a claude-code
+
+# List what's in the repo without installing
+npx skills add g761007/shipwright-skill --list
+```
+
+It installs the skill under the name `ship`, so the command is `/ship`.
+
+Reaching 75+ agents is the CLI's capability, not a claim about this skill — the hosts
+Shipwright has actually been tested on are in [Support](#support).
+
+#### By hand
+
 This directory *is* the skill. Install it by placing `ship/` where your host discovers
 skills:
 
@@ -277,6 +300,29 @@ base branch、tag 格式、CHANGELOG 形狀、條目標記、語言、甚至是�
 Agent-neutral 不等於 provider-neutral。
 
 ### 安裝
+
+#### 使用 skills CLI（建議）
+
+[skills CLI](https://github.com/vercel-labs/skills) 一行指令即可安裝到 Claude Code
+以及其他 75+ 種 agent：
+
+```bash
+# 安裝到目前的專案
+npx skills add g761007/shipwright-skill
+
+# 全域安裝，指定 Claude Code
+npx skills add g761007/shipwright-skill -g -a claude-code
+
+# 只列出這個 repo 內有哪些 skill，不安裝
+npx skills add g761007/shipwright-skill --list
+```
+
+它會以 `ship` 這個名稱安裝，因此指令仍是 `/ship`。
+
+能裝進 75+ 種 agent 是這個 CLI 的能力，不是對本 skill 的支援宣稱 ——
+Shipwright 實際測過的 host 請見[支援範圍](#支援範圍)。
+
+#### 手動安裝
 
 `ship/` 這個目錄本身就是 skill，把它放到你的 host 會尋找 skill 的位置即完成安裝：
 
