@@ -63,13 +63,16 @@ Read-only, no dry-run, no confirmation gate. A release is bounded by **commits**
 ref scope:
 
 ```bash
+# The console script, if `pip install` put it on PATH
 git-worklog report \
   --from-ref "$PREV_TAG" --to-ref HEAD \
   --repo "$REPO_ROOT" --language <tag>
-```
 
-Or, with the module form, the same arguments after
-`PYTHONPATH="$WORKLOG_SKILL_DIR" python3 -m git_worklog report`.
+# The module form — same arguments, nothing installed
+PYTHONPATH="$WORKLOG_SKILL_DIR" python3 -m git_worklog report \
+  --from-ref "$PREV_TAG" --to-ref HEAD \
+  --repo "$REPO_ROOT" --language <tag>
+```
 
 **Not `--tag`.** The tool also accepts a tag and finds its predecessor automatically, but
 that mode is unusable here: the tag for the version being released does not exist yet — it
