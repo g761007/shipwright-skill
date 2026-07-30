@@ -1,0 +1,28 @@
+version: "0.2"
+language: en,en-GB
+# Project-specific identifiers, tool names, and Commonwealth-English spellings.
+# Keep this list lowercase and alphabetically sorted.
+#
+# The Commonwealth forms are deliberate, not typos: this project writes
+# "analysed code history" everywhere, including in the skill body a model reads.
+# Changing them to -ize forms would mean editing prose that tests pin.
+words:
+  - analysed
+  - arcname
+  - creatordate
+  - frontmatter
+  - gitea
+  - namelist
+  - normalise
+  - normalised
+  - porcelain
+  - shipwright
+  - skillpod
+  - standardise
+  - synthesise
+  - testzip
+  - worklog
+ignorePaths:
+  - "**/.git/**"
+  - "**/.omc/**"
+  - "skill.zip"
