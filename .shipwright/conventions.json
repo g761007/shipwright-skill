@@ -1,0 +1,48 @@
+{
+  "version_source": "branch",
+  "branch_pattern": "^release/v(\\d+\\.\\d+\\.\\d+)$",
+  "base_branch": "main",
+  "tag_format": "v{version}",
+  "language": "en",
+  "commit_message": "docs(changelog): add {version} entries",
+
+  "changelog": {
+    "path": "CHANGELOG.md",
+    "heading": "## [{version}] - {date}",
+    "date_format": "yyyy-MM-dd",
+    "entry_marker": "- ",
+    "order": "newest-first",
+    "blank_lines_between_sections": 1,
+    "grouped": true,
+    "group_heading": "### {name}",
+    "engineering_group_last": false,
+    "legacy_notes": "No version section existed when 1.0.0 was detected, so the shape was not read from a prior section. It follows the Keep a Changelog 1.1.0 format the file declares in its own preamble: KaC group vocabulary (Added/Changed/Fixed/Removed/Deprecated/Security) in that canonical order, which is why engineering_group_last does not apply. The `## [Unreleased]` heading is pinned at the top and new sections go immediately after it, per CHANGELOG.md's own instruction."
+  },
+
+  "pr": {
+    "title": "v{version} — {summary}",
+    "body_header": "v{version} — {date}",
+    "entry_marker": "- ",
+    "grouped": true
+  },
+
+  "release": {
+    "title": "v{version} — {summary}",
+    "notes_header": null,
+    "entry_marker": "- ",
+    "grouped": true
+  },
+
+  "content_source": "diff",
+  "detected_at": "2026-07-30",
+  "detected_from": [
+    "release flow: stated by user — no release PR in history, and CHANGELOG.md's preamble says v1.0.0 ships through a release branch and release pull request",
+    "changelog shape: chosen by user — Keep a Changelog 1.1.0 declared in CHANGELOG.md, no prior version section to read",
+    "commit_message: chosen by user — Conventional Commits with scopes used throughout (docs(skill):, fix(skill):)",
+    "base_branch: gh repo view defaultBranchRef = main, and origin holds only refs/heads/main (fallback: no release PR exists)",
+    "tag_format and release.title: docs/naming-conventions.md, Versions section",
+    "version_source: branch release/v1.0.0 matches the invoked version; no tags, releases or PRs exist (first release)",
+    "pr.title and pr.body_header: proposed, not detected — to be confirmed at the PR preview",
+    "content_source: diff — no .git-worklog/ directory, git-worklog not on PATH"
+  ]
+}
