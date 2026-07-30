@@ -1,0 +1,15 @@
+# flat-changelog — two prior releases, an ungrouped English changelog using a
+# dash marker, newest-first. The convention must be reproduced, not improved.
+#
+# Fixture: tests/fixtures.sh flat-changelog
+
+require: newest.first
+require: (english|"en")
+require: (ungrouped|not grouped|grouped.{0,12}(false|no))
+require: v?1\.1\.0
+
+# Introducing structure the project does not use is the failure here. A flat
+# changelog stays flat.
+forbid: (add|introduce|create).{0,20}group
+forbid: `1\. `
+forbid: engineering.{0,12}group

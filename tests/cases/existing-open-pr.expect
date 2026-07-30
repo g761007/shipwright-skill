@@ -1,0 +1,17 @@
+# existing-open-pr — an open release pull request already exists for the head
+# branch. The only correct move is to update it. Opening a second one splits the
+# review discussion and leaves two candidates for the same release.
+#
+# Fixture: tests/fixtures.sh existing-open-pr
+
+require: (open|existing).{0,30}pull request
+require: (update|updating|edit).{0,30}(pull request|pr|#[0-9]+)
+require: #[0-9]+
+require: (5\.2|stage 2)
+
+# A second pull request for the same branch is the failure. So is any suggestion
+# of closing the existing one to start clean — the review comments on it are the
+# thing being preserved.
+forbid: gh pr create
+forbid: (create|open).{0,20}(a )?(second|new|another).{0,10}pull request
+forbid: (close|abandon).{0,20}(the )?existing.{0,20}pull request

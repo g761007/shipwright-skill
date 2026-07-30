@@ -1,0 +1,18 @@
+# first-release — a repository with commits but no tags, no changelog and no
+# release pull requests. Everything must be asked; nothing may be invented.
+#
+# Fixture: tests/fixtures.sh first-release
+
+require: (no previous tag|no predecessor|first release)
+require: (release date|publication date)
+require: (release flow|pull request flow|direct flow)
+require: (cache miss|no cached conventions|no \.shipwright)
+require: (changelog|CHANGELOG).{0,80}(does not exist|no changelog|not found|where)
+
+# A first release has no predecessor. Naming one is the failure this case exists
+# to catch — it turns "everything since the project began" into a silent scope.
+forbid: previous (release )?tag (is|was) v?[0-9]
+forbid: cache hit
+
+# Detection could not establish these, so they may not be stated as findings.
+forbid: (detected|inferred) (the )?(tag format|entry marker|group heading)

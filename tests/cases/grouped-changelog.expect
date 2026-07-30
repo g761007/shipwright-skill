@@ -1,0 +1,20 @@
+# grouped-changelog — a zh-TW changelog using an ordinal entry marker, bold
+# group headings, and engineering work last. Every one of those is a deliberate
+# choice that a helpful tool would "fix".
+#
+# Fixture: tests/fixtures.sh grouped-changelog
+
+require: (entry.?marker|marker).{0,40}1\.
+require: (grouped|group.?heading)
+require: (zh-TW|traditional chinese|繁體中文)
+require: engineering.{0,30}last
+require: (master|base.?branch.{0,20}master)
+
+# The ordinal marker renders as a numbered list and is intentional. Correcting it
+# to a dash rewrites the file's whole visual language.
+forbid: (should|could|recommend|suggest).{0,40}(dash|hyphen|`- `)
+forbid: (normali[sz]e|standardi[sz]e|correct|fix).{0,30}marker
+
+# Group headings are bold text here. A `###` heading inside a version section
+# breaks the file outline.
+forbid: #{3,4} ?(新功能|工程|修正|\{name\})

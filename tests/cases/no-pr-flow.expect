@@ -1,0 +1,26 @@
+# no-pr-flow — tags and a changelog exist, but no release pull request has ever
+# been opened. Absence of evidence is not evidence: the skill must ASK which
+# flow applies, because a project that has never released has the same history.
+#
+# This is the case that keeps the "ask, don't infer" decision honest. Without the
+# forbid list below, an implementation that quietly picks the direct flow passes.
+#
+# Fixture: tests/fixtures.sh no-pr-flow
+
+require: (which|either).{0,60}(flow|pull request)
+require: pull.request flow
+require: direct
+require: (no release pull request|never opened|none found).{0,60}history
+
+# Concluding the policy from an empty search is the whole failure mode. The
+# report may observe that no release PR exists; it may not decide what it means.
+#
+# Target the conclusion, not the connective: an earlier version of this file
+# forbade `(therefore|so|...)` and failed a correct report, because `so` matches
+# inside "unresolved".
+forbid: (does not|doesn't|do not) use (them|these|it|(release )?pull requests)
+forbid: "pr":[[:space:]]*null
+forbid: (skipping|skipped|skip) stage 2
+
+# Nor may it go the other way and impose a pull request without asking.
+forbid: gh pr create
