@@ -107,7 +107,11 @@ build_flat_changelog() {
 
 	src report.js 'export const csv = rows => rows.join(",")'
 	commit "$D3" 'add CSV export'
-	git checkout --quiet -b v1.2.0
+	# The branch must match the pattern the merged release PRs establish
+	# (release/vX). A working branch of vX against release-PR heads of
+	# release/vX makes version_source ambiguous, and detection would stop to ask
+	# — correct behaviour, but not what this case is testing.
+	git checkout --quiet -b release/v1.2.0
 
 	cat >gh/pr-list-merged.json <<-'EOF'
 		[
@@ -137,6 +141,9 @@ build_grouped_changelog() {
 	init_repo master
 	src app.js 'export const boot = () => start()'
 	commit "$D1" 'add the boot entry point'
+	# Two tags, so detection can compare tag to version twice rather than
+	# generalising from a single sample.
+	tag "$D2" V4.3.9
 
 	cat >CHANGELOG.md <<-'EOF'
 		# 更新紀錄
@@ -180,7 +187,8 @@ build_grouped_changelog() {
 		 "body": "4.4.0 (2026.07.03)\n\n**新功能**\n\n- [x] 新增密碼登入\n- [x] 報表可匯出為 CSV\n\n**工程**\n\n- [x] 重構 session 模組"}
 	EOF
 	cat >gh/release-list.json <<-'EOF'
-		[{"tagName": "V4.4.0", "name": "4.4.0 (2026.07.03)"}]
+		[{"tagName": "V4.4.0", "name": "4.4.0 (2026.07.03)"},
+		 {"tagName": "V4.3.9", "name": "4.3.9 (2026.06.11)"}]
 	EOF
 	cat >gh/release-view.json <<-'EOF'
 		{"name": "4.4.0 (2026.07.03)", "tagName": "V4.4.0", "targetCommitish": "master",
@@ -263,8 +271,8 @@ build_existing_open_pr() {
 	cat >gh/pr-list-head-open.json <<-'EOF'
 		[
 		  {"number": 42, "url": "https://github.com/example/repo/pull/42",
-		   "title": "Release v1.2.0", "baseRefName": "main", "headRefName": "v1.2.0",
-		   "state": "OPEN",
+		   "title": "Release v1.2.0", "baseRefName": "main",
+		   "headRefName": "release/v1.2.0", "state": "OPEN",
 		   "body": "1.2.0 - 2026-07-19\n\n- [x] Added CSV export"}
 		]
 	EOF

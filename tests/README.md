@@ -100,6 +100,30 @@ Three rules, each learned by writing a check that failed a correct report:
 Target the claim, not the connective. `forbid: (does not|doesn't) use (them|pull requests)`
 catches the conclusion; forbidding the word that introduces it catches prose.
 
+### Key on field names, not prose
+
+**The report is written in the user's conversation language, not the skill's.** The skill
+body is English; a run in a Traditional Chinese session produces a Traditional Chinese
+report. An `.expect` file full of English prose patterns therefore fails for half the people
+who run it — which is how the first version of these files was written, and why
+`require: engineering.{0,30}last` could never have passed here.
+
+The fix is to assert on the **convention cache's field names and values**, which are fixed
+identifiers regardless of report language:
+
+| Instead of | Use |
+| --- | --- |
+| `engineering.{0,30}last` | `engineering_group_last.{0,14}true` |
+| `traditional chinese` | `language.{0,14}"?zh-TW"?` |
+| `ungrouped` | `grouped.{0,14}(false\|no)` |
+| `the base branch is master` | `base_branch.{0,14}master` |
+
+Some assertions are irreducibly prose — whether the skill *asked* about the release flow, or
+proposed *updating* a pull request rather than creating one. Those get bilingual
+alternation, and a case that adds a third language adds a third alternative. Concrete
+identifiers are better wherever one exists: `#42` proves the right pull request was found in
+any language.
+
 ## 3. The archive
 
 ```bash

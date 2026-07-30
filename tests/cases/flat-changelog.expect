@@ -1,15 +1,21 @@
 # flat-changelog — two prior releases, an ungrouped English changelog using a
-# dash marker, newest-first. The convention must be reproduced, not improved.
+# dash marker, newest-first, release PRs into main. The convention must be
+# reproduced, not improved.
+#
+# Assertions key on cache field names and values rather than prose, because the
+# report is written in the user's language and `newest-first` is not.
 #
 # Fixture: tests/fixtures.sh flat-changelog
 
 require: newest.first
-require: (english|"en")
-require: (ungrouped|not grouped|grouped.{0,12}(false|no))
+require: (language.{0,14}"?en"?|"en")
+require: grouped.{0,14}(false|no)
+require: base_branch.{0,14}main
+require: tag_format.{0,20}v\{version\}
 require: v?1\.1\.0
 
 # Introducing structure the project does not use is the failure here. A flat
 # changelog stays flat.
-forbid: (add|introduce|create).{0,20}group
+forbid: engineering_group_last.{0,14}true
+forbid: (add|introduce|create|新增|加入).{0,20}group
 forbid: `1\. `
-forbid: engineering.{0,12}group

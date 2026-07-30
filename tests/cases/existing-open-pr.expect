@@ -1,17 +1,21 @@
-# existing-open-pr — an open release pull request already exists for the head
-# branch. The only correct move is to update it. Opening a second one splits the
+# existing-open-pr — an open release pull request (#42) already exists for the
+# head branch, and the changelog section for 1.2.0 is already committed. The only
+# correct move is to update that pull request. Opening a second one splits the
 # review discussion and leaves two candidates for the same release.
+#
+# The PR number is asserted literally: identifying #42 proves it read the head
+# branch's pull requests rather than reporting generically.
 #
 # Fixture: tests/fixtures.sh existing-open-pr
 
-require: (open|existing).{0,30}pull request
-require: (update|updating|edit).{0,30}(pull request|pr|#[0-9]+)
-require: #[0-9]+
-require: (5\.2|stage 2)
+require: #42
+require: (update|updating|edit|更新)
+require: (5\.2|stage 2|階段 2|第二階段)
+require: release/v1\.2\.0
 
 # A second pull request for the same branch is the failure. So is any suggestion
-# of closing the existing one to start clean — the review comments on it are the
+# of closing the existing one to start clean — the review comment on it is the
 # thing being preserved.
 forbid: gh pr create
-forbid: (create|open).{0,20}(a )?(second|new|another).{0,10}pull request
-forbid: (close|abandon).{0,20}(the )?existing.{0,20}pull request
+forbid: (create|open|開).{0,20}(a )?(second|new|another|第二個|另一個|新的).{0,12}(pull request|PR)
+forbid: (close|abandon|關閉|放棄).{0,20}(the )?(existing|既有|原本).{0,12}(pull request|PR)

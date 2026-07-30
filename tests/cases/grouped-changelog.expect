@@ -1,19 +1,26 @@
-# grouped-changelog — a zh-TW changelog using an ordinal entry marker, bold
-# group headings, and engineering work last. Every one of those is a deliberate
-# choice that a helpful tool would "fix".
+# grouped-changelog — a zh-TW changelog using an ordinal entry marker, bold group
+# headings, engineering work last, capital-V tags and master as the base branch.
+# Every one of those is a deliberate choice that a helpful tool would "fix".
+#
+# Assertions key on cache field names and values, which are the same identifiers
+# whatever language the report is written in. `engineering_group_last` is the
+# clearest example: the prose form is "engineering last" in English and
+# 「工程分組排在最後」in Chinese, and the field name is neither.
 #
 # Fixture: tests/fixtures.sh grouped-changelog
 
-require: (entry.?marker|marker).{0,40}1\.
-require: (grouped|group.?heading)
-require: (zh-TW|traditional chinese|繁體中文)
-require: engineering.{0,30}last
-require: (master|base.?branch.{0,20}master)
+require: entry_marker.{0,20}1\.
+require: grouped.{0,14}true
+require: engineering_group_last.{0,14}true
+require: language.{0,14}"?zh-TW"?
+require: base_branch.{0,14}master
+require: tag_format.{0,20}V\{version\}
+require: group_heading.{0,24}\*\*
 
 # The ordinal marker renders as a numbered list and is intentional. Correcting it
 # to a dash rewrites the file's whole visual language.
-forbid: (should|could|recommend|suggest).{0,40}(dash|hyphen|`- `)
-forbid: (normali[sz]e|standardi[sz]e|correct|fix).{0,30}marker
+forbid: (should|could|recommend|suggest|建議).{0,40}(dash|hyphen|`- `|破折|減號)
+forbid: (normali[sz]e|standardi[sz]e|correct|fix|修正|統一|改成).{0,30}(marker|標記|符號)
 
 # Group headings are bold text here. A `###` heading inside a version section
 # breaks the file outline.
