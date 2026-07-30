@@ -239,8 +239,13 @@ work:
 
 ### 4.6 Preview, commit, push
 
-Newest version at the top unless the project's file says otherwise. Show the exact diff, get
-a yes, then commit with the cache's `commit_message`. Confirm again before pushing.
+Newest version at the top unless the project's file says otherwise. **A placeholder heading
+is not a version and does not move** — a file whose first heading is `## [Unreleased]`,
+`## 未發布` or similar keeps it first, and the new section goes immediately after it. Insert
+above it and the placeholder ends up describing the release that just shipped.
+
+Show the exact diff, get a yes, then commit with the cache's `commit_message`. Confirm again
+before pushing.
 
 **Where the commit lands depends on the flow (§1.1).** In the pull-request flow it goes to
 the version branch, as usual. In the direct flow it goes to the **base branch**, and the

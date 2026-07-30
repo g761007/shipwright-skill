@@ -75,6 +75,13 @@ Read the **newest two or three sections**, not just one, and derive:
 - `blank_lines_between_sections`
 - `language` — the language the entries are written in
 
+**Watch for a pinned placeholder heading.** Files following Keep a Changelog open with
+`## [Unreleased]`, and some projects use a localised equivalent. It is not a version
+section: it stays at the top and new versions are inserted *after* it. Read the second
+heading, not the first, when deriving `heading` and `date_format` from such a file —
+the placeholder has no version and no date, and taking it as the template yields a
+heading shape that matches nothing.
+
 **Older sections often disagree with newer ones.** When they do, the newest wins and the
 difference is recorded as legacy: the skill writes the current convention and never rewrites
 existing sections. Say so during confirmation, so the user knows the old shape was seen and
