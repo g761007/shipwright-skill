@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build (or verify) skill.zip — the installable `ship/` directory, nothing else.
+"""Build (or verify) skill.zip — the installable `shipwright/` directory, nothing else.
 
     python3 tools/build_skill_zip.py            # write ./skill.zip
     python3 tools/build_skill_zip.py --verify   # check an existing skill.zip
@@ -21,16 +21,16 @@ import sys
 import zipfile
 from pathlib import Path
 
-SKILL_DIR = "ship"
+SKILL_DIR = "shipwright"
 ARCHIVE = "skill.zip"
 
 # Present in every build. If one of these goes missing the zip is not a skill,
 # and finding that out after publishing a release is expensive.
 REQUIRED = (
-    "ship/SKILL.md",
-    "ship/agents/openai.yaml",
-    "ship/references/convention-detection.md",
-    "ship/references/content-sources.md",
+    "shipwright/SKILL.md",
+    "shipwright/agents/openai.yaml",
+    "shipwright/references/convention-detection.md",
+    "shipwright/references/content-sources.md",
 )
 
 

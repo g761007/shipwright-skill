@@ -38,7 +38,7 @@ Two scoping rules are load-bearing, and both exist because the naive version fai
 - **The version check is asymmetric before the first release.** With no released section in
   `CHANGELOG.md` it only requires `[Unreleased]` to exist. Afterwards it requires the
   manifest version to equal the newest released version — which means bumping
-  `agents/openai.yaml` is part of cutting a release. That is deliberate: `/ship` does not
+  `agents/openai.yaml` is part of cutting a release. That is deliberate: `/shipwright` does not
   edit version numbers in project configuration, so something has to notice.
 
 ## 2. Behavioural cases
@@ -52,7 +52,7 @@ sh tests/check.sh <case> <produced-file>        # grade what the skill produced
 The loop is manual because the producer is a model:
 
 1. Build the fixture. It prints a path.
-2. Point an agent at that path and run `/ship` (or the case's specific invocation).
+2. Point an agent at that path and run `/shipwright` (or the case's specific invocation).
 3. Save the skill's output to a file.
 4. Grade it.
 
@@ -131,7 +131,7 @@ python3 tools/build_skill_zip.py            # write ./skill.zip
 python3 tools/build_skill_zip.py --verify   # check it matches what git tracks
 ```
 
-It ships what `git ls-files` reports under `ship/`, so a dirty working tree or an editor
+It ships what `git ls-files` reports under `shipwright/`, so a dirty working tree or an editor
 dropping cannot end up in a published release. `--verify` fails if the archive and the
 tracked file list have drifted apart, which is the stale-zip failure.
 
@@ -139,9 +139,9 @@ tracked file list have drifted apart, which is the stale-zip failure.
 
 Run these against a throwaway GitHub repository before a release. Nothing here is automated.
 
-- [ ] **Stage 2 create** — `/ship <version>` on a version branch with the changelog already
-      committed opens exactly one pull request, with the body shape from the cache, after
-      showing it and getting a yes.
+- [ ] **Stage 2 create** — `/shipwright <version>` on a version branch with the changelog
+      already committed opens exactly one pull request, with the body shape from the cache,
+      after showing it and getting a yes.
 - [ ] **Stage 2 update** — running it again edits that pull request instead of opening a
       second, and the review comments on it survive.
 - [ ] **Stage 2 stop** — it reports the URL, states that merging is yours, and stops. It does
@@ -150,10 +150,10 @@ Run these against a throwaway GitHub repository before a release. Nothing here i
       the **merge commit**, on the base branch, after previewing the notes.
 - [ ] **Stage 3 direct flow** — with `pr: null`, it creates them from the changelog commit on
       the base branch.
-- [ ] **Idempotence** — running `/ship` again once the tag and release exist reports
+- [ ] **Idempotence** — running `/shipwright` again once the tag and release exist reports
       completion and changes nothing.
 - [ ] **Branch protection** — with the base branch protected and `pr: null`, the push is
       rejected, the remote's message is reported verbatim, and no workaround is attempted.
-- [ ] **No invocation** — ask for a release *without* typing `/ship` and confirm the skill
-      does not start. This is the documented failure mode, not a bug; the check is that the
-      skill stays out of it.
+- [ ] **No invocation** — ask for a release *without* typing `/shipwright` and confirm the
+      skill does not start. This is the documented failure mode, not a bug; the check is that
+      the skill stays out of it.

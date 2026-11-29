@@ -1,11 +1,11 @@
 # Agent / host manifest for the Shipwright release skill.
 #
-# This file lives inside the skill directory on purpose: copying `ship/` into a host's
+# This file lives inside the skill directory on purpose: copying `shipwright/` into a host's
 # skills folder must be the whole installation. A repository-root AGENTS.md cannot do this
 # job — it is not copied along with the skill, so it would only ever help people working
 # inside the Shipwright repository itself.
 
-name: ship
+name: shipwright
 display_name: Shipwright
 
 # Deliberately narrow. On Claude Code the skill carries `disable-model-invocation: true`
@@ -16,19 +16,19 @@ display_name: Shipwright
 # **The user invokes this skill; you never invoke it yourself.** Asking about a release,
 # mentioning a version, or saying "ship it" is not an invocation. Wait for the command.
 #
-# Excluded on purpose: "release notes", "發版", "版本", "deploy", "publish", "tag". Every
-# one of them is something a developer says several times a day without wanting a release
-# workflow to begin — and on a host that can auto-trigger, that is how this skill starts
-# reading history and preparing remote changes when nobody asked.
+# Excluded on purpose: "ship", "release notes", "發版", "版本", "deploy", "publish", "tag".
+# Every one of them is something a developer says several times a day without wanting a
+# release workflow to begin — and on a host that can auto-trigger, that is how this skill
+# starts reading history and preparing remote changes when nobody asked.
 description: >-
   Learn a repository's release conventions, write the CHANGELOG section from analysed code
   history, open or update the release pull request, and create the tag and GitHub Release
   after merge.
-version: 1.0.0
+version: 2.0.0
 
 # The skill body is the control layer; this manifest only carries metadata.
 entrypoint: SKILL.md
-command: /ship
+command: /shipwright
 
 ui:
   category: developer-tools
@@ -36,7 +36,6 @@ ui:
   summary: Evidence-driven releases that follow the repository's own conventions.
   keywords:
     - shipwright
-    - ship
     - release pull request
     - CHANGELOG
     - GitHub Release

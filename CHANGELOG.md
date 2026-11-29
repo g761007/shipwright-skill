@@ -9,6 +9,26 @@ above it.
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-11-29
+
+### Added
+
+- Installation through the skills CLI (`npx skills add g761007/shipwright-skill`), now the
+  recommended path, for a project, globally, or as a list-only preview. The README keeps
+  the CLI's 75+ agent reach apart from the hosts Shipwright has actually been tested on.
+- Upgrade notes for 1.x installs in both README languages: where each install method left
+  the old `ship` directory, and the pasted release rule in `CLAUDE.md` or `AGENTS.md` that
+  still names `/ship`.
+- A static check that fails if the retired `/ship` command reappears in the skill.
+
+### Changed
+
+- **Breaking:** the command is now `/shipwright` and the install directory `shipwright/`,
+  because Claude Code added a built-in `/ship`. Installing 2.0.0 does not remove a 1.x copy
+  under `ship/`; delete it by hand, or two commands answer to `/ship`.
+- `ship` is no longer a keyword in the host manifest, so ordinary talk about shipping is
+  less likely to start a release on hosts that can auto-trigger skills.
+
 ## [1.0.0] - 2026-07-30
 
 ### Added
