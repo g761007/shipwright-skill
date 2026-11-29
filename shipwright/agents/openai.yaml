@@ -24,7 +24,7 @@ description: >-
   Learn a repository's release conventions, write the CHANGELOG section from analysed code
   history, open or update the release pull request, and create the tag and GitHub Release
   after merge.
-version: 1.0.0
+version: 2.0.0
 
 # The skill body is the control layer; this manifest only carries metadata.
 entrypoint: SKILL.md
