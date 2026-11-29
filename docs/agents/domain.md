@@ -20,7 +20,7 @@ This is a **single-context** repo:
 ├── docs/adr/
 │   ├── 0001-....md
 │   └── 0002-....md
-└── ship/
+└── shipwright/
 ```
 
 Multi-context layout (a root `CONTEXT-MAP.md` pointing at per-context `CONTEXT.md`

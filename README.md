@@ -64,50 +64,63 @@ npx skills add g761007/shipwright-skill -g -a claude-code
 npx skills add g761007/shipwright-skill --list
 ```
 
-It installs the skill under the name `ship`, so the command is `/ship`.
+It installs the skill under the name `shipwright`, so the command is `/shipwright`.
 
 Reaching 75+ agents is the CLI's capability, not a claim about this skill — the hosts
 Shipwright has actually been tested on are in [Support](#support).
 
 #### By hand
 
-This directory *is* the skill. Install it by placing `ship/` where your host discovers
+This directory *is* the skill. Install it by placing `shipwright/` where your host discovers
 skills:
 
 ```bash
 git clone https://github.com/g761007/shipwright-skill.git
 
 # user-level
-cp -R shipwright-skill/ship ~/.claude/skills/ship
+cp -R shipwright-skill/shipwright ~/.claude/skills/shipwright
 
 # or project-level, inside a target repo
-cp -R shipwright-skill/ship <your-project>/.claude/skills/ship
+cp -R shipwright-skill/shipwright <your-project>/.claude/skills/shipwright
 ```
 
 Prefer a symlink while developing, so edits take effect immediately:
 
 ```bash
-ln -s "$(pwd)/ship" ~/.claude/skills/ship
+ln -s "$(pwd)/shipwright" ~/.claude/skills/shipwright
 ```
 
 Each release also attaches a `skill.zip` containing just the skill, if you would rather not
 clone the repository.
 
-**The directory name is the command name.** Install it as `ship/` and the command is
-`/ship`. Rename the directory and you rename the command — the `name` in the frontmatter is
-only the label shown in skill listings.
+**The directory name is the command name.** Install it as `shipwright/` and the command
+is `/shipwright`. Rename the directory and you rename the command — the `name` in the
+frontmatter is only the label shown in skill listings.
 
-### You have to type `/ship`
+#### Upgrading from 1.x
+
+Through 1.x the directory was `ship/` and the command `/ship`. Claude Code has since added a
+built-in `/ship`, so 2.0.0 renames both to `shipwright`. Installing 2.0.0 does not remove the
+1.x copy — delete the old `ship` directory wherever you put it: for a skills CLI install,
+`.agents/skills/ship` and the `.claude/skills/ship` symlink pointing at it; for a manual one,
+`~/.claude/skills/ship` or `<your-project>/.claude/skills/ship`. Left in place, two commands
+answer to `/ship`.
+
+If you pasted the [release rule](#you-have-to-type-shipwright) into a `CLAUDE.md` or
+`AGENTS.md`, change `ship` and `/ship` there to `shipwright` and `/shipwright`. The
+convention cache, `.shipwright/conventions.json`, is unchanged and needs nothing.
+
+### You have to type `/shipwright`
 
 The skill carries `disable-model-invocation: true`. On Claude Code that removes it from the
 model's skill listing entirely, so it cannot start on its own. Describing a release will not
 reach it. Typing the command will:
 
 ```
-/ship                      inspect the current release state and stop
-/ship 4.4.1                release 4.4.1
-/ship 4.4.1 2026-08-01     …with the release date supplied up front
-/ship continue last time   natural language works, after the command
+/shipwright                      inspect the current release state and stop
+/shipwright 4.4.1                release 4.4.1
+/shipwright 4.4.1 2026-08-01     …with the release date supplied up front
+/shipwright continue last time   natural language works, after the command
 ```
 
 **Know the failure mode this accepts.** Ask for a release *without* the slash and nothing
@@ -127,15 +140,15 @@ There is one mitigation, and you install it yourself. Paste this into your proje
 ```markdown
 ## Releases
 
-Release work goes through the `ship` skill. Do not write a CHANGELOG section, open a
-release pull request, create a tag, or create a GitHub Release directly — run `/ship`
-and let it drive. If `/ship` is unavailable, say so and stop.
+Release work goes through the `shipwright` skill. Do not write a CHANGELOG section, open a
+release pull request, create a tag, or create a GitHub Release directly — run `/shipwright`
+and let it drive. If `/shipwright` is unavailable, say so and stop.
 ```
 
 ### The workflow
 
 ```
-/ship
+/shipwright
   │
   ▼
 Load or learn this repository's conventions        ← evidence shown, you confirm
@@ -148,7 +161,7 @@ Detect the release state, report it, stop          ← read-only; you choose to 
   │
   ├─ changelog done, this project uses release PRs
   │     └─ open the PR, or update the one that exists → report URL → stop
-  │        (you merge; run /ship again afterwards)
+  │        (you merge; run /shipwright again afterwards)
   │
   ├─ changelog done, this project does not use release PRs
   │     └─ create the tag and GitHub Release from the changelog commit
@@ -223,7 +236,7 @@ provenance.
 | Host | Status |
 | --- | --- |
 | Claude Code | Supported |
-| Codex, Gemini CLI (via `ship/agents/openai.yaml`) | Manifest shipped, **not yet tested** |
+| Codex, Gemini CLI (via `shipwright/agents/openai.yaml`) | Manifest shipped, **not yet tested** |
 | Everything else | Unsupported |
 
 | Provider | Status |
@@ -231,7 +244,7 @@ provenance.
 | GitHub | Supported |
 | GitLab, Bitbucket, Azure DevOps, Gitea | Unsupported |
 
-The manifest for non-Claude hosts lives inside the skill directory, so copying `ship/` is
+The manifest for non-Claude hosts lives inside the skill directory, so copying `shipwright/` is
 the whole installation. This README will not claim a host works before it has been tested on
 one.
 
@@ -317,46 +330,58 @@ npx skills add g761007/shipwright-skill -g -a claude-code
 npx skills add g761007/shipwright-skill --list
 ```
 
-它會以 `ship` 這個名稱安裝，因此指令仍是 `/ship`。
+它會以 `shipwright` 這個名稱安裝，因此指令仍是 `/shipwright`。
 
 能裝進 75+ 種 agent 是這個 CLI 的能力，不是對本 skill 的支援宣稱 ——
 Shipwright 實際測過的 host 請見[支援範圍](#支援範圍)。
 
 #### 手動安裝
 
-`ship/` 這個目錄本身就是 skill，把它放到你的 host 會尋找 skill 的位置即完成安裝：
+`shipwright/` 這個目錄本身就是 skill，把它放到你的 host 會尋找 skill 的位置即完成安裝：
 
 ```bash
 git clone https://github.com/g761007/shipwright-skill.git
 
 # 使用者層級
-cp -R shipwright-skill/ship ~/.claude/skills/ship
+cp -R shipwright-skill/shipwright ~/.claude/skills/shipwright
 
 # 或專案層級，放在目標 repo 內
-cp -R shipwright-skill/ship <your-project>/.claude/skills/ship
+cp -R shipwright-skill/shipwright <your-project>/.claude/skills/shipwright
 ```
 
 開發時建議用 symlink，修改立即生效：
 
 ```bash
-ln -s "$(pwd)/ship" ~/.claude/skills/ship
+ln -s "$(pwd)/shipwright" ~/.claude/skills/shipwright
 ```
 
 每個 release 也會附上只含 skill 的 `skill.zip`，不想 clone 整個 repository 可以直接下載。
 
-**目錄名就是指令名。** 裝成 `ship/`，指令就是 `/ship`。改了目錄名就改了指令名 ——
+**目錄名就是指令名。** 裝成 `shipwright/`，指令就是 `/shipwright`。改了目錄名就改了指令名 ——
 frontmatter 裡的 `name` 只是 skill 清單顯示的標籤。
 
-### 你必須自己輸入 `/ship`
+#### 從 1.x 升級
+
+1.x 的目錄是 `ship/`、指令是 `/ship`。Claude Code 後來內建了自己的 `/ship`，所以 2.0.0 把兩者
+都改名為 `shipwright`。安裝 2.0.0 不會移除 1.x 那一份，請自己刪掉舊的 `ship` 目錄：用 skills CLI
+安裝的是 `.agents/skills/ship` 以及指向它的 `.claude/skills/ship` symlink；手動安裝的是
+`~/.claude/skills/ship` 或 `<your-project>/.claude/skills/ship`。不刪的話，就會有兩個指令同時
+對應 `/ship`。
+
+如果你曾把[發版守則](#你必須自己輸入-shipwright)貼進 `CLAUDE.md` 或 `AGENTS.md`，請把裡面的
+`ship` 與 `/ship` 改成 `shipwright` 與 `/shipwright`。慣例快取 `.shipwright/conventions.json`
+沒有變動，不需要處理。
+
+### 你必須自己輸入 `/shipwright`
 
 這個 skill 帶有 `disable-model-invocation: true`。在 Claude Code 上，這會讓它**完全**從
 模型的 skill 清單中消失，因此無法自行啟動。單純描述發版不會叫到它，輸入指令才會：
 
 ```
-/ship                      檢視目前發版狀態然後停下
-/ship 4.4.1                發佈 4.4.1
-/ship 4.4.1 2026-08-01     連發版日期一起給
-/ship 繼續上次的            指令之後可以接自然語言
+/shipwright                      檢視目前發版狀態然後停下
+/shipwright 4.4.1                發佈 4.4.1
+/shipwright 4.4.1 2026-08-01     連發版日期一起給
+/shipwright 繼續上次的            指令之後可以接自然語言
 ```
 
 **請理解這個設計接受了什麼失敗模式。** 如果你**沒有**輸入斜線就要求發版，不會有任何東西
@@ -373,15 +398,15 @@ frontmatter 裡的 `name` 只是 skill 清單顯示的標籤。
 ```markdown
 ## Releases
 
-Release work goes through the `ship` skill. Do not write a CHANGELOG section, open a
-release pull request, create a tag, or create a GitHub Release directly — run `/ship`
-and let it drive. If `/ship` is unavailable, say so and stop.
+Release work goes through the `shipwright` skill. Do not write a CHANGELOG section, open a
+release pull request, create a tag, or create a GitHub Release directly — run `/shipwright`
+and let it drive. If `/shipwright` is unavailable, say so and stop.
 ```
 
 ### 流程
 
 ```
-/ship
+/shipwright
   │
   ▼
 載入或學習這個 repository 的慣例                    ← 顯示證據，由你確認
@@ -394,7 +419,7 @@ and let it drive. If `/ship` is unavailable, say so and stop.
   │
   ├─ CHANGELOG 完成，此專案使用 release PR
   │     └─ 建立 PR，或更新既有的那一個 → 回報 URL → 停下
-  │        （由你 merge；merge 後再跑一次 /ship）
+  │        （由你 merge；merge 後再跑一次 /shipwright）
   │
   ├─ CHANGELOG 完成，此專案不使用 release PR
   │     └─ 以 CHANGELOG commit 為 target 建立 tag 與 GitHub Release
@@ -460,7 +485,7 @@ git-worklog 同樣是 user-invoked，這代表兩個 skill 對彼此是隱形的
 | Host | 狀態 |
 | --- | --- |
 | Claude Code | 正式支援 |
-| Codex、Gemini CLI（透過 `ship/agents/openai.yaml`） | 已提供 manifest，**尚未實測** |
+| Codex、Gemini CLI（透過 `shipwright/agents/openai.yaml`） | 已提供 manifest，**尚未實測** |
 | 其他 | 不支援 |
 
 | Provider | 狀態 |
@@ -468,7 +493,7 @@ git-worklog 同樣是 user-invoked，這代表兩個 skill 對彼此是隱形的
 | GitHub | 正式支援 |
 | GitLab、Bitbucket、Azure DevOps、Gitea | 不支援 |
 
-給非 Claude host 的 manifest 放在 skill 目錄**內部**，所以複製 `ship/` 就是完整安裝。
+給非 Claude host 的 manifest 放在 skill 目錄**內部**，所以複製 `shipwright/` 就是完整安裝。
 這份 README 不會在實測之前宣稱任何 host 可用。
 
 ### 不負責的事

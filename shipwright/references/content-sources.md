@@ -119,7 +119,7 @@ with its own confirmations, and it owns the failure modes inside that pipeline �
 evidence validation, result collection. Do not reimplement any of it here and do not
 second-guess its output.
 
-Shipwright is resumable, so the handoff is cheap: the user fills the gaps, invokes `/ship`
+Shipwright is resumable, so the handoff is cheap: the user fills the gaps, invokes `/shipwright`
 again, and §2 picks the release up where it stood.
 
 **If the user would rather not**, fall back to §5 for the gap dates only, and say in the

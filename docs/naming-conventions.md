@@ -23,10 +23,10 @@ The repository carries a `-skill` suffix and the brand does not. That is deliber
 
 | | |
 | --- | --- |
-| Skill directory | `ship/` |
-| Skill `name` (SKILL.md frontmatter) | `ship` |
+| Skill directory | `shipwright/` |
+| Skill `name` (SKILL.md frontmatter) | `shipwright` |
 | Display name (`agents/openai.yaml`) | `Shipwright` |
-| Invocation | `/ship` |
+| Invocation | `/shipwright` |
 
 **The directory name is the invocation name.** In Claude Code, a skill installed at
 `~/.claude/skills/<dir>/SKILL.md` takes its command name from `<dir>`; the frontmatter
@@ -40,22 +40,27 @@ the plugin channel is out of scope for v1.)
 
 [skills-docs]: https://code.claude.com/docs/en/skills
 
-### The brand and the command differ on purpose
+### The command is the brand
 
-`Shipwright` is the product; `ship` is the command. A short verb is what a release command
-should be, and it matches the sibling `commit-skill` → `/commit` shape. The cost is that a
-directory named `ship/` in someone's skills folder does not announce where it came from, so
-the brand is carried *inside* the directory instead: the skill body's title and the host
-manifest's `display_name` both say `Shipwright`.
+Through v1.0 the command was `/ship` — a short verb, matching the sibling `commit-skill` →
+`/commit` shape. Claude Code then added a built-in `/ship` of its own (commit, push, open a
+pull request and watch it until merge). Two commands answering to one name is a collision
+whichever of them wins, so the skill gave the name up.
+
+Another verb would only wait for the next collision: any word that describes the job is a
+word a host may want for itself. `shipwright` names this product and nothing else, so it is
+the command. It also removes the cost the old split carried — a `shipwright/` directory in
+someone's skills folder announces where it came from — and it matches the `.shipwright`
+cache directory.
 
 ## Directories and files
 
 | | |
 | --- | --- |
-| Install unit | `ship/` — this whole directory is the skill |
-| Skill entrypoint | `ship/SKILL.md` |
-| Host manifest | `ship/agents/openai.yaml` |
-| On-demand references | `ship/references/` |
+| Install unit | `shipwright/` — this whole directory is the skill |
+| Skill entrypoint | `shipwright/SKILL.md` |
+| Host manifest | `shipwright/agents/openai.yaml` |
+| On-demand references | `shipwright/references/` |
 | Convention cache (in a user's repo) | `.shipwright/conventions.json` |
 | Release archive | `skill.zip`, attached to each GitHub Release |
 
@@ -73,8 +78,11 @@ because the cache is a file teams are invited to commit.
 | --- | --- |
 | `.claude/ship.json` | The pre-v1.0 cache path. **Not read, not migrated.** The skill was never published, so the only holder of an old cache is the author. |
 | `skills/ship/` | Never existed as a real path. An early install instruction named it; corrected to `ship/`. |
+| `ship/`, `/ship` | The v1.0 skill directory and command, retired because Claude Code has a built-in `/ship`. A v1.0 install under the old directory name should be removed, not kept beside `shipwright/`. |
 
-Neither is a compatibility surface. If you find a reference to either, it is a bug.
+None of these is a compatibility surface. Outside the historical record — `CHANGELOG.md`'s
+released sections and `docs/plans/` — and the README's upgrade notes, a reference to one is
+a bug.
 
 ## Versions
 
@@ -98,4 +106,4 @@ imposed on a repository being released.
 | --- | --- | --- |
 | Prose / display | Title Case | `Shipwright` |
 | Repository | kebab-case | `shipwright-skill` |
-| Skill directory, command, cache dir | lowercase | `ship`, `/ship`, `.shipwright` |
+| Skill directory, command, cache dir | lowercase | `shipwright`, `/shipwright`, `.shipwright` |

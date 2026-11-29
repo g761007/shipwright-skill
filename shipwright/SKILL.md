@@ -1,5 +1,5 @@
 ---
-name: ship
+name: shipwright
 description: >-
   Evidence-driven releases in a GitHub repository — changelog, release pull
   request, tag and GitHub Release.
@@ -18,7 +18,7 @@ resumable.
 
 **The user invokes this skill; you never invoke it yourself.** The frontmatter carries
 `disable-model-invocation: true`, so on Claude Code the only way in is the user typing
-`/ship`. Hosts with no equivalent field get the same rule in prose — here and in
+`/shipwright`. Hosts with no equivalent field get the same rule in prose — here and in
 `agents/openai.yaml`. Someone asking about a release, naming a version, or saying "ship it"
 is not an invocation. Wait for the command.
 
@@ -61,7 +61,7 @@ the release status" is served. There is no separate mode for it.
 
 ## 1. Load or learn this project's conventions
 
-**Installing into another project:** copy `ship/` — this file, its `references/` and its
+**Installing into another project:** copy `shipwright/` — this file, its `references/` and its
 `agents/` — and **nothing else**. Never carry over another project's
 `.shipwright/conventions.json`. That file is a detection *result*, not a template, and §1
 trusts a cache it finds rather than re-detecting; an imported one therefore imposes the

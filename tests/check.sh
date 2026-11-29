@@ -18,7 +18,7 @@ set -eu
 
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 root=$(CDPATH= cd -- "$here/.." && pwd)
-skill_dir="$root/ship"
+skill_dir="$root/shipwright"
 cases_dir="$here/cases"
 
 fail=0
@@ -134,9 +134,17 @@ check_skill() {
 	fi
 
 	if grep -rqE 'skills/ship' "$skill_dir"; then
-		bad "the skill names skills/ship — the install unit is ship/"
+		bad "the skill names skills/ship — the install unit is shipwright/"
 	else
 		ok "no nested install path named"
+	fi
+
+	# /ship is Claude Code's built-in command now. The flanking classes keep
+	# .claude/ship.json, which the skill names only to forbid it, out of the match.
+	if grep -rqE '(^|[^A-Za-z0-9_.-])/ship([^A-Za-z0-9_.-]|$)' "$skill_dir"; then
+		bad "the skill names /ship — the command is /shipwright"
+	else
+		ok "the retired /ship command is not named"
 	fi
 
 	if grep -rq 'GIT_WORKLOG_HOME' "$skill_dir" &&
